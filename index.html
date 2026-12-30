@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 US Marketplace &amp; Payment Fee Schedules</title>
+  <meta name="description" content="Open 2026 reference table of US seller fees, commission rates, and reverse-pricing formulas across 28 marketplaces and payment processors." />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --accent: #1d4ed8; --accent-soft: #eff6ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { margin-bottom: 24px; }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0 0 16px; max-width: 760px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    input, select { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; background: #fff; color: var(--ink); }
+    input[type="search"] { flex: 1; min-width: 220px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: #f1f5f9; }
+    td a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    td a:hover { text-decoration: underline; }
+    .formula { background: var(--accent-soft); border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; overflow-x: auto; }
+    footer { color: var(--muted); font-size: 13px; margin-top: 24px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 640px) { h1 { font-size: 22px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>2026 US Marketplace &amp; Payment Fee Schedules</h1>
+      <p class="sub">Open baseline summary of US seller fees, commission tiers, and reverse-pricing formulas across 28 resale, e-commerce, digital, and payment platforms.</p>
+      <div class="links">
+        <a class="btn primary" href="https://flipmargincalc.com/">Open FlipMarginCalc Comparator</a>
+        <a class="btn" href="https://flipmargincalc.com/compare">Side-by-Side Vs Guides</a>
+        <a class="btn" href="https://flipmargincalc.com/methodology">Methodology</a>
+        <a class="btn" href="fees-2026.json">JSON Dataset</a>
+        <a class="btn" href="fees-2026.csv">CSV Dataset</a>
+      </div>
+    </header>
+    <section class="panel">
+      <div class="controls">
+        <input id="q" type="search" placeholder="Search platform or fee note (e.g. eBay, Etsy, 0%)..." />
+        <select id="cat">
+          <option value="">All Categories</option>
+          <option value="Apparel / Resale">Apparel / Resale</option>
+          <option value="Crowdfunding">Crowdfunding</option>
+          <option value="Digital Products">Digital Products</option>
+          <option value="Direct Storefront">Direct Storefront</option>
+          <option value="E-commerce / FBA">E-commerce / FBA</option>
+          <option value="Event Tickets">Event Tickets</option>
+          <option value="Freelance">Freelance</option>
+          <option value="Handmade / Vintage">Handmade / Vintage</option>
+          <option value="Live Selling">Live Selling</option>
+          <option value="Local / Shipping">Local / Shipping</option>
+          <option value="Memberships">Memberships</option>
+          <option value="Music Gear">Music Gear</option>
+          <option value="Payments">Payments</option>
+          <option value="Payments / POS">Payments / POS</option>
+          <option value="Resale / General">Resale / General</option>
+          <option value="Sneakers / Apparel">Sneakers / Apparel</option>
+          <option value="Sneakers / Collectibles">Sneakers / Collectibles</option>
+          <option value="Social Commerce">Social Commerce</option>
+          <option value="Streetwear / Resale">Streetwear / Resale</option>
+          <option value="Trading Cards">Trading Cards</option>
+          <option value="Vinyl / CDs">Vinyl / CDs</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Platform</th><th>Category</th><th>Headline US Seller Fee (2026)</th><th>Calculator</th></tr></thead>
+          <tbody id="rows">
+          <tr data-cat="Resale / General"><td><strong>eBay</strong></td><td>Resale / General</td><td>13.6% final value fee (most categories, No Store) + $0.40 per order</td><td><a href="https://flipmargincalc.com/ebay-fee-calculator">eBay Fee Calculator</a></td></tr>
+          <tr data-cat="Handmade / Vintage"><td><strong>Etsy</strong></td><td>Handmade / Vintage</td><td>$0.20 listing + 6.5% transaction + 3% + $0.25 Etsy Payments</td><td><a href="https://flipmargincalc.com/etsy-fee-calculator">Etsy Fee Calculator</a></td></tr>
+          <tr data-cat="E-commerce / FBA"><td><strong>Amazon</strong></td><td>E-commerce / FBA</td><td>8%-17% referral fee (+ $0.99 Individual fee, optional FBA fees)</td><td><a href="https://flipmargincalc.com/amazon-seller-fee-calculator">Amazon Fee Calculator</a></td></tr>
+          <tr data-cat="Apparel / Resale"><td><strong>Depop</strong></td><td>Apparel / Resale</td><td>0% US selling fee + 3.3% + $0.45 processing (optional 8% Boosted)</td><td><a href="https://flipmargincalc.com/depop-fee-calculator">Depop Fee Calculator</a></td></tr>
+          <tr data-cat="Apparel / Resale"><td><strong>Poshmark</strong></td><td>Apparel / Resale</td><td>$2.95 flat under $15; 20% on sales of $15+</td><td><a href="https://flipmargincalc.com/poshmark-fee-calculator">Poshmark Fee Calculator</a></td></tr>
+          <tr data-cat="Resale / General"><td><strong>Mercari</strong></td><td>Resale / General</td><td>10% flat selling fee ($0 processing)</td><td><a href="https://flipmargincalc.com/mercari-fee-calculator">Mercari Fee Calculator</a></td></tr>
+          <tr data-cat="Apparel / Resale"><td><strong>Vinted</strong></td><td>Apparel / Resale</td><td>0% seller fee</td><td><a href="https://flipmargincalc.com/vinted-fee-calculator">Vinted Fee Calculator</a></td></tr>
+          <tr data-cat="Live Selling"><td><strong>Whatnot</strong></td><td>Live Selling</td><td>8% commission (most categories, Standard tier) + 2.9% + $0.30 processing</td><td><a href="https://flipmargincalc.com/whatnot-fee-calculator">Whatnot Fee Calculator</a></td></tr>
+          <tr data-cat="Streetwear / Resale"><td><strong>Grailed</strong></td><td>Streetwear / Resale</td><td>9% commission + 3.49% + $0.49 (domestic US sale)</td><td><a href="https://flipmargincalc.com/grailed-fee-calculator">Grailed Fee Calculator</a></td></tr>
+          <tr data-cat="Social Commerce"><td><strong>TikTok Shop</strong></td><td>Social Commerce</td><td>6% referral fee (US standard categories)</td><td><a href="https://flipmargincalc.com/tiktok-shop-fee-calculator">TikTok Shop Fee Calculator</a></td></tr>
+          <tr data-cat="Local / Shipping"><td><strong>Facebook Marketplace</strong></td><td>Local / Shipping</td><td>10% selling fee ($0.80 minimum)</td><td><a href="https://flipmargincalc.com/facebook-marketplace-fee-calculator">Facebook Marketplace Fee Calculator</a></td></tr>
+          <tr data-cat="Local / Shipping"><td><strong>OfferUp</strong></td><td>Local / Shipping</td><td>12.9% service fee ($1.99 minimum)</td><td><a href="https://flipmargincalc.com/offerup-fee-calculator">OfferUp Fee Calculator</a></td></tr>
+          <tr data-cat="Sneakers / Collectibles"><td><strong>StockX</strong></td><td>Sneakers / Collectibles</td><td>9% transaction + 3% processing (Level 1 seller, $5 minimum)</td><td><a href="https://flipmargincalc.com/stockx-fee-calculator">StockX Fee Calculator</a></td></tr>
+          <tr data-cat="Sneakers / Apparel"><td><strong>GOAT</strong></td><td>Sneakers / Apparel</td><td>9.5% + $5 flat fee (Rating 90+)</td><td><a href="https://flipmargincalc.com/goat-fee-calculator">GOAT Fee Calculator</a></td></tr>
+          <tr data-cat="Trading Cards"><td><strong>TCGplayer</strong></td><td>Trading Cards</td><td>10.25% commission + 2.5% + $0.30 ($50 cap)</td><td><a href="https://flipmargincalc.com/tcgplayer-fee-calculator">TCGplayer Fee Calculator</a></td></tr>
+          <tr data-cat="Music Gear"><td><strong>Reverb</strong></td><td>Music Gear</td><td>5% selling + 3.19% + $0.49 (Reverb Payments)</td><td><a href="https://flipmargincalc.com/reverb-fee-calculator">Reverb Fee Calculator</a></td></tr>
+          <tr data-cat="Vinyl / CDs"><td><strong>Discogs</strong></td><td>Vinyl / CDs</td><td>9% Discogs + 3.49% + $0.49 PayPal (US domestic)</td><td><a href="https://flipmargincalc.com/discogs-fee-calculator">Discogs Fee Calculator</a></td></tr>
+          <tr data-cat="Event Tickets"><td><strong>StubHub</strong></td><td>Event Tickets</td><td>10% standard ticket resale seller fee</td><td><a href="https://flipmargincalc.com/stubhub-fee-calculator">StubHub Fee Calculator</a></td></tr>
+          <tr data-cat="Direct Storefront"><td><strong>Shopify</strong></td><td>Direct Storefront</td><td>2.9% + $0.30 (Shopify Payments online standard)</td><td><a href="https://flipmargincalc.com/shopify-fee-calculator">Shopify Fee Calculator</a></td></tr>
+          <tr data-cat="Payments"><td><strong>Stripe</strong></td><td>Payments</td><td>2.9% + $0.30 (domestic US card)</td><td><a href="https://flipmargincalc.com/stripe-fee-calculator">Stripe Fee Calculator</a></td></tr>
+          <tr data-cat="Payments"><td><strong>PayPal</strong></td><td>Payments</td><td>2.99% + $0.49 Goods &amp; Services (3.49% + $0.49 Checkout)</td><td><a href="https://flipmargincalc.com/paypal-fee-calculator">PayPal Fee Calculator</a></td></tr>
+          <tr data-cat="Payments / POS"><td><strong>Square</strong></td><td>Payments / POS</td><td>2.6% + $0.10 (in-person tap / chip / swipe)</td><td><a href="https://flipmargincalc.com/square-fee-calculator">Square Fee Calculator</a></td></tr>
+          <tr data-cat="Payments"><td><strong>Venmo</strong></td><td>Payments</td><td>1.9% + $0.10 (Venmo Business Profile)</td><td><a href="https://flipmargincalc.com/venmo-fee-calculator">Venmo Fee Calculator</a></td></tr>
+          <tr data-cat="Digital Products"><td><strong>Gumroad</strong></td><td>Digital Products</td><td>10% + $0.50 + ~2.9% + $0.30 processing (direct link sale)</td><td><a href="https://flipmargincalc.com/gumroad-fee-calculator">Gumroad Fee Calculator</a></td></tr>
+          <tr data-cat="Memberships"><td><strong>Patreon</strong></td><td>Memberships</td><td>10% + 2.9% + $0.30 (Standard plan; auto micro &lt;= $3)</td><td><a href="https://flipmargincalc.com/patreon-fee-calculator">Patreon Fee Calculator</a></td></tr>
+          <tr data-cat="Crowdfunding"><td><strong>Kickstarter</strong></td><td>Crowdfunding</td><td>5% platform + 3% + $0.20 per backer (standard pledges)</td><td><a href="https://flipmargincalc.com/kickstarter-fee-calculator">Kickstarter Fee Calculator</a></td></tr>
+          <tr data-cat="Freelance"><td><strong>Upwork</strong></td><td>Freelance</td><td>10% standard freelancer service fee</td><td><a href="https://flipmargincalc.com/upwork-fee-calculator">Upwork Fee Calculator</a></td></tr>
+          <tr data-cat="Freelance"><td><strong>Fiverr</strong></td><td>Freelance</td><td>20% flat seller fee</td><td><a href="https://flipmargincalc.com/fiverr-fee-calculator">Fiverr Fee Calculator</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 style="margin:0 0 10px;font-size:18px;">Reverse-Pricing Formula</h2>
+      <p style="margin:0 0 10px;color:var(--muted);font-size:14px;">Solve for the required listing price <code>P</code> to achieve target net profit <code>N</code> after percentage fee <code>r</code>, fixed fee <code>f</code>, buyer sales tax rate <code>t</code>, item cost <code>COGS</code>, and shipping label cost <code>S_label</code>:</p>
+      <div class="formula">P = (N + COGS + S_label + f) / (1 - r * (1 + t)) - S_charged</div>
+    </section>
+    <footer>
+      Reference data maintained alongside <a href="https://flipmargincalc.com/">FlipMarginCalc</a>.
+      Additional free tools:
+      <a href="https://flipmargincalc.com/profit-margin-calculator">Profit Margin Calculator</a> ·
+      <a href="https://flipmargincalc.com/landed-cost-calculator">Landed Cost Calculator</a> ·
+      <a href="https://flipmargincalc.com/ebay-store-calculator">eBay Store Calculator</a>.
+      Always confirm exact category rates on each platform's official seller help page.
+    </footer>
+  </main>
+  <script>
+    const qInput = document.getElementById("q");
+    const catSelect = document.getElementById("cat");
+    const rows = Array.from(document.querySelectorAll("#rows tr"));
+    function filterRows() {
+      const q = qInput.value.trim().toLowerCase();
+      const cat = catSelect.value;
+      rows.forEach(tr => {
+        const hitCat = !cat || tr.dataset.cat === cat;
+        const hitQ = !q || tr.textContent.toLowerCase().includes(q);
+        tr.style.display = hitCat && hitQ ? "" : "none";
+      });
+    }
+    qInput.addEventListener("input", filterRows);
+    catSelect.addEventListener("change", filterRows);
+  </script>
+</body>
+</html>
