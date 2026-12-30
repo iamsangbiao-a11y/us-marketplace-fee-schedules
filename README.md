@@ -3,7 +3,7 @@
 Open reference summary of 2026 US seller fees, commission structures, and reverse-pricing formulas for resellers, flippers, and e-commerce sellers.
 
 - **Interactive Multi-Platform Comparator**: [FlipMarginCalc](https://flipmargincalc.com/)
-- **Live Searchable Page**: [2026 Fee Schedule Reference](https://iamsangbiao-a11y.github.io/2026-marketplace-fee-schedules/)
+- **Live Searchable Page**: [2026 Fee Schedule Reference](https://iamsangbiao-a11y.github.io/us-marketplace-fee-schedules/)
 - **Methodology & Fee Notes**: [Fee Formulas & Methodology](https://flipmargincalc.com/methodology)
 - **Machine-Readable Data**: [`fees-2026.json`](fees-2026.json) · [`fees-2026.csv`](fees-2026.csv)
 - **Reverse-Pricing Script (zero dependencies)**: [`reverse_pricing.py`](reverse_pricing.py)
